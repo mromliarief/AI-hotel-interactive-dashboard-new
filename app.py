@@ -291,7 +291,7 @@ def narrate(model, h, key):
 
 # --- 5. Gradio Blocks Interface ---
 with gr.Blocks(title="Dashboard Revenue Hotel Premio Surabaya") as demo:
-    gr.Markdown("# Dashboard Revenue Hotel Premio Surabaya" 
+    gr.Markdown("# Dashboard Revenue Hotel Premio Surabaya") 
     gr.Markdown("Analisis historis, prediksi revenue, skenario, dan narasi Gemini.")
     with gr.Row():
         model_dd = gr.Dropdown(MODELS, value=BEST_MODEL, label="Model prediksi (default: MAPE backtest terendah)", scale=2)
