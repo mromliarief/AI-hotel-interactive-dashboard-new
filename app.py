@@ -1,11 +1,7 @@
-pip install hijridate==2.3.0
-
-from hijridate import Gregorian
-# import gradio as gr
-import pandas as pd
-import numpy as np
+import os, tempfile, warnings
+import numpy as np, pandas as pd
 import plotly.graph_objects as go
-# from hijri_converter import Gregorian
+from hijri_converter import Gregorian
 from sklearn.tree import DecisionTreeRegressor
 from sklearn.neural_network import MLPRegressor
 from sklearn.ensemble import VotingRegressor
@@ -16,6 +12,8 @@ from sklearn.model_selection import ParameterGrid, TimeSeriesSplit
 from sklearn.inspection import permutation_importance
 from sklearn.metrics import mean_absolute_error
 from xgboost import XGBRegressor
+warnings.filterwarnings("ignore")
+
 import os
 import tempfile
 from google import genai
