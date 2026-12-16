@@ -1,8 +1,11 @@
+!pip install hijridate==2.3.0
+
+from hijridate import Gregorian
 # import gradio as gr
 import pandas as pd
 import numpy as np
 import plotly.graph_objects as go
-from hijri_converter import Gregorian
+# from hijri_converter import Gregorian
 from sklearn.tree import DecisionTreeRegressor
 from sklearn.neural_network import MLPRegressor
 from sklearn.ensemble import VotingRegressor
