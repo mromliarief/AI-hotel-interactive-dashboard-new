@@ -256,12 +256,8 @@ def scenario(model, h, d_adr, d_occ):
     be = (f"Titik impas: dengan ADR {pct(d_adr)}, revenue tetap sama bila okupansi berubah {need:+.1f} poin "
           f"(dari rata-rata dasar {occ_avg:.1f}%)." if d_adr != 0 else "")
     txt = (f"**Total skenario: Rp {idr(tot1 / 1000, 2)} miliar vs dasar Rp {idr(tot0 / 1000, 2)} miliar "
-           f"({pct((tot1 / tot0 - 1) * 100)}, selisih Rp {idr((tot1 - tot0) / 1000, 2)} miliar).**
-
-{be}
-
-"
-           f"*Asumsi: ADR dasar = ADR 12 bulan terakhir (Rp {idr(adr0, 0)}); okupansi dasar diturunkan dari forecast revenue. "
+           f"({pct((tot1 / tot0 - 1) * 100)}, selisih Rp {idr((tot1 - tot0) / 1000, 2)} miliar).**{be}"
+           f"*Asumsi: ADR dasar = ADR 12 bulan terakhir (Rp {idr(adr0, 0)}); okupansi dasar diturunkan dari forecast revenue."
            f"Skenario ini murni hitungan harga x volume, tidak memodelkan elastisitas permintaan.*")
     return t, fig, txt
 
@@ -270,39 +266,21 @@ def build_context(model, h):
     a, b = block(0), block(1)
     pv = price_volume_table().tail(2).to_string(index=False)
     m = METRICS.to_string(index=False)
-    return (f"Hotel X ({int(df.ROOMS.iloc[-1])} kamar). Data aktual {df.DATE.min():%b %Y}-{df.DATE.max():%b %Y}.
-
-"
-            f"KPI 12 bulan terakhir ({a['label']}) vs sebelumnya ({b['label']}):
-{kpi_table().to_string(index=False)}
-
-"
-            f"Dekomposisi perubahan revenue (efek volume vs harga), 2 periode terakhir:
-{pv}
-
-"
-            f"Forecast model {model} ({h} bulan):
-{forecast_table(model, h).to_string(index=False)}
-
-"
-            f"Akurasi backtest (24 bulan terakhir):
-{m}
-
-"
+    return (f"Hotel X ({int(df.ROOMS.iloc[-1])} kamar). Data aktual {df.DATE.min():%b %Y}-{df.DATE.max():%b %Y}."
+            f"KPI 12 bulan terakhir ({a['label']}) vs sebelumnya ({b['label']}):{kpi_table().to_string(index=False)}"
+            f"Dekomposisi perubahan revenue (efek volume vs harga), 2 periode terakhir:{pv}"
+            f"Forecast model {model} ({h} bulan):{forecast_table(model, h).to_string(index=False)}"
+            f"Akurasi backtest (24 bulan terakhir):{m}"
             "Konteks: periode COVID (Mar 2020-Des 2021) abnormal; Ramadan/Lebaran menekan okupansi; "
             "Mei, Jul, Okt-Des umumnya bulan kuat. Forecast bersifat statistik.")
 
 def narrate(model, h, key):
     if not key:
         return "Harap masukkan API Key Gemini Anda di kotak input di bawah ini."
-    prompt = ("Anda analis revenue management hotel. Berdasarkan data di bawah, tulis dalam Bahasa Indonesia (maks. 250 kata) untuk General Manager:
-"
+    prompt = ("Anda analis revenue management hotel. Berdasarkan data di bawah, tulis dalam Bahasa Indonesia (maks. 250 kata) untuk General Manager:"
               "1) Ringkasan kinerja dan outlook, 2) Risiko utama (sebutkan keterbatasan akurasi bila MAPE tinggi), "
-              "3) 3-5 rekomendasi aksi konkret per bulan/periode (harga, promo, channel).
-"
-              "Gunakan HANYA angka yang tersedia; jangan mengarang data atau penyebab yang tidak ada di data.
-
-" + build_context(model, h))
+              "3) 3-5 rekomendasi aksi konkret per bulan/periode (harga, promo, channel)."
+              "Gunakan HANYA angka yang tersedia; jangan mengarang data atau penyebab yang tidak ada di data." + build_context(model, h))
     try:
         client = genai.Client(api_key=key)
         r = client.models.generate_content(model=GEMINI_MODEL, contents=prompt,
