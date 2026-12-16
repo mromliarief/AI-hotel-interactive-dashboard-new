@@ -1,4 +1,4 @@
-!pip install hijridate==2.3.0
+pip install hijridate==2.3.0
 
 from hijridate import Gregorian
 # import gradio as gr
