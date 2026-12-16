@@ -1,0 +1,8 @@
+pandas
+numpy
+plotly
+scikit-learn
+xgboost
+hijri-converter
+google-genai
+openpyxl
