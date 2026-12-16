@@ -1,4 +1,4 @@
-import gradio as gr
+# import gradio as gr
 import pandas as pd
 import numpy as np
 import plotly.graph_objects as go
@@ -290,69 +290,69 @@ def narrate(model, h, key):
         return f"Gagal memanggil Gemini ({GEMINI_MODEL}): {e}"
 
 # --- 5. Gradio Blocks Interface ---
-with gr.Blocks(title="Dashboard Revenue Hotel Premio Surabaya") as demo:
-    gr.Markdown("# Dashboard Revenue Hotel Premio Surabaya") 
-    gr.Markdown("Analisis historis, prediksi revenue, skenario, dan narasi Gemini.")
-    with gr.Row():
-        model_dd = gr.Dropdown(MODELS, value=BEST_MODEL, label="Model prediksi (default: MAPE backtest terendah)", scale=2)
-        h_sl = gr.Slider(1, HORIZON_MAX, value=HORIZON_MAX, step=1, label="Horizon forecast (bulan)", scale=2)
+# with gr.Blocks(title="Dashboard Revenue Hotel Premio Surabaya") as demo:
+#     gr.Markdown("# Dashboard Revenue Hotel Premio Surabaya") 
+#     gr.Markdown("Analisis historis, prediksi revenue, skenario, dan narasi Gemini.")
+#     with gr.Row():
+#         model_dd = gr.Dropdown(MODELS, value=BEST_MODEL, label="Model prediksi (default: MAPE backtest terendah)", scale=2)
+#         h_sl = gr.Slider(1, HORIZON_MAX, value=HORIZON_MAX, step=1, label="Horizon forecast (bulan)", scale=2)
 
-    with gr.Tabs():
-        with gr.Tab("Ringkasan"):
-            kpi_df = gr.Dataframe(value=kpi_table(), label="KPI 12 bulan terakhir vs 12 bulan sebelumnya", interactive=False)
-            head_md = gr.Markdown()
-            sum_plot = gr.Plot()
-            with gr.Accordion("Catatan kualitas data", open=False):
-                gr.Markdown("".join("- " + n for n in NOTES))
+#     with gr.Tabs():
+#         with gr.Tab("Ringkasan"):
+#             kpi_df = gr.Dataframe(value=kpi_table(), label="KPI 12 bulan terakhir vs 12 bulan sebelumnya", interactive=False)
+#             head_md = gr.Markdown()
+#             sum_plot = gr.Plot()
+#             with gr.Accordion("Catatan kualitas data", open=False):
+#                 gr.Markdown("".join("- " + n for n in NOTES))
 
-        with gr.Tab("Eksplorasi"):
-            with gr.Row():
-                met_dd = gr.Dropdown(list(METRIC_COLS), value="Okupansi (%)", label="Metrik")
-                covid_cb = gr.Checkbox(value=False, label="Sembunyikan periode COVID")
-            trend_plot, heat_plot = gr.Plot(), gr.Plot()
-            gr.Markdown("### Sumber perubahan revenue: harga (ADR) vs volume (kamar terjual)")
-            pv_plot = gr.Plot(value=fig_pv())
-            gr.Dataframe(value=price_volume_table(), interactive=False)
+#         with gr.Tab("Eksplorasi"):
+#             with gr.Row():
+#                 met_dd = gr.Dropdown(list(METRIC_COLS), value="Okupansi (%)", label="Metrik")
+#                 covid_cb = gr.Checkbox(value=False, label="Sembunyikan periode COVID")
+#             trend_plot, heat_plot = gr.Plot(), gr.Plot()
+#             gr.Markdown("### Sumber perubahan revenue: harga (ADR) vs volume (kamar terjual)")
+#             pv_plot = gr.Plot(value=fig_pv())
+#             gr.Dataframe(value=price_volume_table(), interactive=False)
 
-        with gr.Tab("Forecast & Evaluasi"):
-            fc_df = gr.Dataframe(label="Tabel forecast", interactive=False)
-            dl = gr.DownloadButton("⬇Unduh forecast (CSV)")
-            gr.Markdown("### Akurasi model (backtest walk-forward, 24 bulan terakhir)")
-            gr.Dataframe(value=METRICS, interactive=False)
-            bt_plot, imp_plot = gr.Plot(), gr.Plot()
+#         with gr.Tab("Forecast & Evaluasi"):
+#             fc_df = gr.Dataframe(label="Tabel forecast", interactive=False)
+#             dl = gr.DownloadButton("⬇Unduh forecast (CSV)")
+#             gr.Markdown("### Akurasi model (backtest walk-forward, 24 bulan terakhir)")
+#             gr.Dataframe(value=METRICS, interactive=False)
+#             bt_plot, imp_plot = gr.Plot(), gr.Plot()
 
-        with gr.Tab("Skenario What-If"):
-            with gr.Row():
-                s_adr = gr.Slider(-20, 20, value=5, step=1, label="Perubahan ADR (%)")
-                s_occ = gr.Slider(-20, 20, value=-2, step=1, label="Perubahan okupansi (poin %)")
-            sc_md = gr.Markdown()
-            sc_plot = gr.Plot()
-            sc_df = gr.Dataframe(interactive=False)
+#         with gr.Tab("Skenario What-If"):
+#             with gr.Row():
+#                 s_adr = gr.Slider(-20, 20, value=5, step=1, label="Perubahan ADR (%)")
+#                 s_occ = gr.Slider(-20, 20, value=-2, step=1, label="Perubahan okupansi (poin %)")
+#             sc_md = gr.Markdown()
+#             sc_plot = gr.Plot()
+#             sc_df = gr.Dataframe(interactive=False)
 
-        with gr.Tab("Insight Gemini"):
-            gr.Markdown(f"Narasi otomatis dari hasil forecast & KPI di atas (model: `{GEMINI_MODEL}`).")
-            gem_key = gr.Textbox(label="Masukkan GEMINI_API_KEY Anda", type="password")
-            nar_btn = gr.Button("Buat narasi", variant="primary")
-            nar_md = gr.Markdown()
+#         with gr.Tab("Insight Gemini"):
+#             gr.Markdown(f"Narasi otomatis dari hasil forecast & KPI di atas (model: `{GEMINI_MODEL}`).")
+#             gem_key = gr.Textbox(label="Masukkan GEMINI_API_KEY Anda", type="password")
+#             nar_btn = gr.Button("Buat narasi", variant="primary")
+#             nar_md = gr.Markdown()
 
-    def refresh_forecast(model, h):
-        h = int(h)
-        return (headline(model, h), fig_forecast(model, h), forecast_table(model, h), to_csv(model, h),
-                fig_backtest(model), fig_importance(model))
+#     def refresh_forecast(model, h):
+#         h = int(h)
+#         return (headline(model, h), fig_forecast(model, h), forecast_table(model, h), to_csv(model, h),
+#                 fig_backtest(model), fig_importance(model))
 
-    def refresh_explore(metric, hide):
-        return fig_trend(metric, hide), fig_heatmap(metric, hide)
+#     def refresh_explore(metric, hide):
+#         return fig_trend(metric, hide), fig_heatmap(metric, hide)
 
-    def refresh_scenario(model, h, a, o):
-        t, fig, txt = scenario(model, int(h), a, o)
-        return txt, fig, t
+#     def refresh_scenario(model, h, a, o):
+#         t, fig, txt = scenario(model, int(h), a, o)
+#         return txt, fig, t
 
-    fc_outs = [head_md, sum_plot, fc_df, dl, bt_plot, imp_plot]
-    gr.on(triggers=[demo.load, model_dd.change, h_sl.change], fn=refresh_forecast, inputs=[model_dd, h_sl], outputs=fc_outs)
-    gr.on(triggers=[demo.load, met_dd.change, covid_cb.change], fn=refresh_explore, inputs=[met_dd, covid_cb], outputs=[trend_plot, heat_plot])
-    gr.on(triggers=[demo.load, model_dd.change, h_sl.change, s_adr.change, s_occ.change], fn=refresh_scenario,
-          inputs=[model_dd, h_sl, s_adr, s_occ], outputs=[sc_md, sc_plot, sc_df])
-    nar_btn.click(narrate, inputs=[model_dd, h_sl, gem_key], outputs=nar_md)
+#     fc_outs = [head_md, sum_plot, fc_df, dl, bt_plot, imp_plot]
+#     gr.on(triggers=[demo.load, model_dd.change, h_sl.change], fn=refresh_forecast, inputs=[model_dd, h_sl], outputs=fc_outs)
+#     gr.on(triggers=[demo.load, met_dd.change, covid_cb.change], fn=refresh_explore, inputs=[met_dd, covid_cb], outputs=[trend_plot, heat_plot])
+#     gr.on(triggers=[demo.load, model_dd.change, h_sl.change, s_adr.change, s_occ.change], fn=refresh_scenario,
+#           inputs=[model_dd, h_sl, s_adr, s_occ], outputs=[sc_md, sc_plot, sc_df])
+#     nar_btn.click(narrate, inputs=[model_dd, h_sl, gem_key], outputs=nar_md)
 
 if __name__ == '__main__':
     demo.launch()
