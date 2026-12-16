@@ -228,9 +228,7 @@ def headline(model, h):
     verdict = "lebih baik dari" if mape < naive else "belum mengalahkan"
     return (f"**Total forecast {h} bulan ({f.DATE.iloc[0]:%b %Y}–{f.DATE.iloc[-1]:%b %Y}): Rp {idr(tot / 1000, 2)} miliar** "
             f"(rentang 80%: Rp {idr(f.LO.sum() / 1000, 2)}–{idr(f.HI.sum() / 1000, 2)} miliar), "
-            f"{pct((tot / prev - 1) * 100)} dibanding periode yang sama tahun sebelumnya.
-
-"
+            f"{pct((tot / prev - 1) * 100)} dibanding periode yang sama tahun sebelumnya."
             f"Akurasi backtest {model}: MAPE {idr(mape)}% ({verdict} Seasonal Naive {idr(naive)}%).")
 
 def to_csv(model, h):
