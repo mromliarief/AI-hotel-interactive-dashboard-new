@@ -354,5 +354,5 @@ def narrate(model, h, key):
 #           inputs=[model_dd, h_sl, s_adr, s_occ], outputs=[sc_md, sc_plot, sc_df])
 #     nar_btn.click(narrate, inputs=[model_dd, h_sl, gem_key], outputs=nar_md)
 
-if __name__ == '__main__':
-    demo.launch()
+# if __name__ == '__main__':
+#     demo.launch()
