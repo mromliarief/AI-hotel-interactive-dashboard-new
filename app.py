@@ -291,8 +291,8 @@ def narrate(model, h, key):
 
 # --- 5. Gradio Blocks Interface ---
 with gr.Blocks(title="Dashboard Revenue Hotel Premio Surabaya") as demo:
-    gr.Markdown("# Dashboard Revenue Hotel Premio Surabaya
-Analisis historis, prediksi revenue, skenario, dan narasi Gemini.")
+    gr.Markdown("# Dashboard Revenue Hotel Premio Surabaya" 
+    gr.Markdown("Analisis historis, prediksi revenue, skenario, dan narasi Gemini.")
     with gr.Row():
         model_dd = gr.Dropdown(MODELS, value=BEST_MODEL, label="Model prediksi (default: MAPE backtest terendah)", scale=2)
         h_sl = gr.Slider(1, HORIZON_MAX, value=HORIZON_MAX, step=1, label="Horizon forecast (bulan)", scale=2)
@@ -303,8 +303,7 @@ Analisis historis, prediksi revenue, skenario, dan narasi Gemini.")
             head_md = gr.Markdown()
             sum_plot = gr.Plot()
             with gr.Accordion("Catatan kualitas data", open=False):
-                gr.Markdown("
-".join("- " + n for n in NOTES))
+                gr.Markdown("".join("- " + n for n in NOTES))
 
         with gr.Tab("Eksplorasi"):
             with gr.Row():
